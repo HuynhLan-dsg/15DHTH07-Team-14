@@ -1,0 +1,4 @@
+﻿mo_hinh,accuracy_%,so_dac_trung_goc_can_doc
+Đoán lớp phổ biến,"54,1 ± 0,5",0
+Cây quyết định (sklearn),"78,5 ± 5,2",1
+Hồi quy logistic,"84,1 ± 4,3",13

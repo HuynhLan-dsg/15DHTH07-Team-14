@@ -1,0 +1,7 @@
+bai_toan,mo_hinh,accuracy_tb,accuracy_std,f1_macro_tb,f1_macro_std,so_lan_do
+5_muc,cay_sklearn,0.5115,0.0582,0.2769,0.0571,50
+5_muc,doan_pho_bien,0.5413,0.0053,0.1405,0.0009,50
+5_muc,logistic,0.5811,0.0463,0.3066,0.0583,50
+nhi_phan,cay_sklearn,0.7845,0.0519,0.7815,0.052,50
+nhi_phan,doan_pho_bien,0.5413,0.0053,0.3512,0.0022,50
+nhi_phan,logistic,0.8406,0.0428,0.8375,0.0441,50

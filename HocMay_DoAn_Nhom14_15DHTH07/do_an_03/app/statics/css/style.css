@@ -1,0 +1,1354 @@
+:root {
+  --nen: #f4f6f8; --the: #ffffff; --chu: #1a1f24; --chu-phu: #4a5560;
+  --nhan: #0b5cad; --vien: #c8d0d8; --loi: #9b1c1c; --loi-nen: #fdecec;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--nen); color: var(--chu); line-height: 1.55; }
+header { background: var(--the); border-bottom: 1px solid var(--vien); padding: 16px 24px 0; }
+header h1 { margin: 0; font-size: 1.5rem; }
+header p { margin: 4px 0 12px; color: var(--chu-phu); }
+nav { display: flex; flex-wrap: wrap; gap: 4px; }
+nav a { padding: 10px 14px; text-decoration: none; color: var(--chu); border-bottom: 3px solid transparent; }
+nav a[aria-current="page"] { color: var(--nhan); border-bottom-color: var(--nhan); font-weight: 700; }
+nav a:hover { background: var(--nen); }
+main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+.man-hinh { display: none; }
+.man-hinh.hien { display: block; }
+h2 { margin-top: 0; }
+.the { background: var(--the); border: 1px solid var(--vien); border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
+.the h3 { margin-top: 0; }
+code { background: var(--nen); padding: 1px 5px; border-radius: 4px; }
+table { border-collapse: collapse; width: 100%; }
+.cuon { overflow-x: auto; }
+th, td { border: 1px solid var(--vien); padding: 6px 10px; text-align: left; white-space: nowrap; }
+th { background: var(--nen); }
+td.thieu { color: var(--loi); font-weight: 700; }
+.luoi-so { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.o-so { border: 1px solid var(--vien); border-radius: 6px; padding: 10px 14px; }
+.o-so .so { font-size: 1.8rem; font-weight: 700; color: var(--nhan); }
+.o-so .ten { color: var(--chu-phu); font-size: 0.9rem; }
+.quy-trinh { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; counter-reset: b; }
+.quy-trinh li { counter-increment: b; flex: 1 1 150px; border: 1px solid var(--nhan); border-radius: 6px; padding: 8px 10px; }
+.quy-trinh li::before { content: "Bước " counter(b); display: block; font-weight: 700; color: var(--nhan); }
+.dang-tai { color: var(--chu-phu); }
+.loi { background: var(--loi-nen); border: 1px solid var(--loi); color: var(--loi); border-radius: 6px; padding: 10px 14px; }
+.loi button { margin-left: 10px; }
+.chua-lam { color: var(--chu-phu); border: 2px dashed var(--vien); border-radius: 8px; padding: 24px; }
+svg text { fill: var(--chu); font-family: inherit; }
+footer { text-align: center; color: var(--chu-phu); padding: 24px; font-size: 0.9rem; }
+@media (max-width: 768px) { main { padding: 12px; } header { padding: 12px 12px 0; } }
+
+.dieu-khien { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 8px; }
+select, button { font: inherit; padding: 6px 12px; border: 1px solid var(--nhan); border-radius: 6px; background: var(--the); color: var(--chu); }
+button { cursor: pointer; }
+button:hover { background: var(--nen); }
+th button.sx { border: 0; background: none; padding: 0; font-weight: 700; }
+.ghi-chu { color: var(--chu-phu); font-size: 0.92rem; }
+.khoi { margin-top: 20px; }
+/* =========================================
+   MAN HINH 2 - HEART DISEASE PREDICTION
+========================================= */
+
+#man-hinh-2 {
+    color: #183047;
+}
+
+#man-hinh-2 .predict-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 26px 30px;
+    margin-bottom: 24px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #eaf5ff, #e8faf6);
+    border: 1px solid #d7e8f3;
+}
+
+#man-hinh-2 .predict-header h2 {
+    margin: 10px 0;
+    font-size: clamp(23px, 3vw, 32px);
+    color: #153b60;
+}
+
+#man-hinh-2 .predict-header p {
+    margin: 0;
+    line-height: 1.7;
+    color: #536779;
+}
+
+#man-hinh-2 .predict-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 30px;
+    background: #d8eafe;
+    color: #155c9d;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+#man-hinh-2 .predict-header-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 80px;
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    background: #ffffffb8;
+    color: #0e83b3;
+    font-size: 45px;
+}
+
+#man-hinh-2 .predict-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+#man-hinh-2 .predict-main,
+#man-hinh-2 .predict-sidebar {
+    min-width: 0;
+}
+
+#man-hinh-2 .predict-card,
+#man-hinh-2 .predict-result-card,
+#man-hinh-2 .predict-note {
+    background: #fff;
+    border: 1px solid #dce6ee;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 22px rgba(21, 57, 87, 0.045);
+}
+
+#man-hinh-2 .predict-card-heading,
+#man-hinh-2 .result-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+#man-hinh-2 .step-number,
+#man-hinh-2 .result-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: #e2f3fa;
+    color: #12638e;
+    font-weight: 800;
+}
+
+#man-hinh-2 .predict-card-heading h3,
+#man-hinh-2 .result-heading h3 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    color: #193c5a;
+}
+
+#man-hinh-2 .predict-card-heading p,
+#man-hinh-2 .result-heading p {
+    margin: 0;
+    font-size: 13px;
+    color: #708091;
+}
+
+#man-hinh-2 .predict-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
+}
+
+#man-hinh-2 .predict-field {
+    min-width: 0;
+}
+
+#man-hinh-2 .predict-field label {
+    display: block;
+    margin-bottom: 9px;
+    color: #314b63;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#man-hinh-2 .predict-field input,
+#man-hinh-2 .predict-field select {
+    width: 100%;
+    min-height: 46px;
+    box-sizing: border-box;
+    padding: 10px 13px;
+    border: 1px solid #cfdae5;
+    border-radius: 10px;
+    background: #f9fbfd;
+    color: #183047;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#man-hinh-2 .predict-field input:focus,
+#man-hinh-2 .predict-field select:focus {
+    outline: none;
+    border-color: #1683c0;
+    box-shadow: 0 0 0 3px rgba(22, 131, 192, 0.13);
+    background: white;
+}
+
+#man-hinh-2 .input-wrap {
+    position: relative;
+}
+
+#man-hinh-2 .input-wrap input {
+    padding-right: 86px;
+}
+
+#man-hinh-2 .input-unit {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    transform: translateY(-50%);
+    color: #8292a1;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+#man-hinh-2 .predict-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+#man-hinh-2 .predict-submit,
+#man-hinh-2 .predict-reset {
+    min-height: 48px;
+    border-radius: 11px;
+    padding: 12px 20px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#man-hinh-2 .predict-submit {
+    flex: 1;
+    border: none;
+    background: linear-gradient(120deg, #0b66b2, #079b9d);
+    color: white;
+}
+
+#man-hinh-2 .predict-submit:hover {
+    filter: brightness(0.94);
+}
+
+#man-hinh-2 .predict-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#man-hinh-2 .predict-reset {
+    background: white;
+    border: 1px solid #cbd8e4;
+    color: #35516b;
+}
+
+#man-hinh-2 .predict-result-card {
+    border-top: 4px solid #1683b5;
+}
+
+#man-hinh-2 .result-empty {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+#man-hinh-2 .result-empty-icon {
+    font-size: 46px;
+    color: #0b91aa;
+}
+
+#man-hinh-2 .result-empty h4 {
+    margin: 10px 0;
+    color: #264962;
+}
+
+#man-hinh-2 .result-empty p {
+    color: #728393;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+#man-hinh-2 #ket-qua-du-doan {
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+
+#man-hinh-2 #ket-qua-du-doan ol {
+    padding-left: 23px;
+}
+
+#man-hinh-2 #ket-qua-du-doan li {
+    margin-bottom: 9px;
+    font-size: 13px;
+}
+
+#man-hinh-2 .predict-note {
+    background: #f1f8ff;
+}
+
+#man-hinh-2 .predict-note h4 {
+    margin: 0 0 14px;
+    color: #174b75;
+}
+
+#man-hinh-2 .predict-note p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #536b80;
+}
+
+#man-hinh-2 .predict-disclaimer {
+    padding-top: 12px;
+    border-top: 1px solid #d2e2ef;
+    font-weight: 600;
+}
+
+/* Responsive */
+
+@media (max-width: 1050px) {
+    #man-hinh-2 .predict-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    #man-hinh-2 .predict-header {
+        padding: 20px;
+    }
+
+    #man-hinh-2 .predict-header-icon {
+        display: none;
+    }
+
+    #man-hinh-2 .predict-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #man-hinh-2 .predict-card,
+    #man-hinh-2 .predict-result-card,
+    #man-hinh-2 .predict-note {
+        padding: 18px;
+    }
+
+    #man-hinh-2 .predict-actions {
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   MAN HINH 3 - HUAN LUYEN DECISION TREE
+========================================= */
+
+#man-hinh-3 .train-header {
+    padding: 26px 30px;
+    margin-bottom: 24px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #eaf5ff, #e8faf6);
+    border: 1px solid #d7e8f3;
+}
+
+#man-hinh-3 .train-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 30px;
+    background: #d8eafe;
+    color: #155c9d;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+#man-hinh-3 .train-header h2 {
+    margin: 12px 0;
+    color: #153b60;
+}
+
+#man-hinh-3 .train-header p {
+    color: #536779;
+}
+
+#man-hinh-3 .train-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+#man-hinh-3 .train-card {
+    min-width: 0;
+    padding: 26px;
+    border-radius: 16px;
+    background: white;
+    border: 1px solid #dce6ee;
+    box-shadow: 0 5px 22px rgba(21, 57, 87, 0.045);
+}
+
+#man-hinh-3 .train-card h3 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: #193c5a;
+}
+
+#man-hinh-3 .train-field {
+    margin-bottom: 22px;
+}
+
+#man-hinh-3 .train-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #314b63;
+}
+
+#man-hinh-3 .train-field input,
+#man-hinh-3 .train-field select {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 46px;
+    padding: 10px 13px;
+    border: 1px solid #cfdae5;
+    border-radius: 10px;
+    background: #f9fbfd;
+    font: inherit;
+}
+
+#man-hinh-3 .train-field input:focus,
+#man-hinh-3 .train-field select:focus {
+    outline: none;
+    border-color: #1683c0;
+    box-shadow: 0 0 0 3px rgba(22, 131, 192, 0.13);
+}
+
+#man-hinh-3 .train-field small {
+    display: block;
+    margin-top: 8px;
+    color: #718294;
+    line-height: 1.5;
+}
+
+#man-hinh-3 .train-submit {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(120deg, #0b66b2, #079b9d);
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#man-hinh-3 .train-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#man-hinh-3 .train-empty {
+    padding: 30px;
+    text-align: center;
+    color: #718294;
+    background: #f4f8fb;
+    border-radius: 12px;
+}
+
+#man-hinh-3 .train-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+#man-hinh-3 .train-metric {
+    padding: 18px;
+    border-radius: 12px;
+    background: #edf7ff;
+    text-align: center;
+}
+
+#man-hinh-3 .train-metric strong {
+    display: block;
+    font-size: 25px;
+    color: #0b5cad;
+}
+
+#man-hinh-3 .train-metric span {
+    font-size: 13px;
+    color: #536779;
+}
+
+#man-hinh-3 .train-matrix {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+#man-hinh-3 .train-matrix th,
+#man-hinh-3 .train-matrix td {
+    border: 1px solid #dce6ee;
+    padding: 10px;
+    text-align: center;
+}
+
+#man-hinh-3 .train-matrix th {
+    background: #edf7ff;
+}
+
+@media (max-width: 850px) {
+    #man-hinh-3 .train-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    #man-hinh-3 .train-card {
+        padding: 18px;
+    }
+
+    #man-hinh-3 .train-metrics {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================
+   MAN HINH 4 - PHAN TICH GIAM CHIEU PCA
+   DA03 - TRAI TIM KE CHUYEN
+===================================================== */
+
+/* 1. CAU HINH CHUNG */
+
+#man-hinh-4 {
+    color: #183047;
+    min-width: 0;
+}
+
+#man-hinh-4 *,
+#man-hinh-4 *::before,
+#man-hinh-4 *::after {
+    box-sizing: border-box;
+}
+
+/* 2. HEADER */
+
+#man-hinh-4 .pca-header {
+    padding: 28px 32px;
+    margin-bottom: 24px;
+
+    border-radius: 18px;
+    border: 1px solid #d7e8f3;
+
+    background: linear-gradient(
+        120deg,
+        #eaf5ff 0%,
+        #e8faf6 100%
+    );
+}
+
+#man-hinh-4 .pca-badge {
+    display: inline-block;
+
+    padding: 7px 13px;
+    border-radius: 30px;
+
+    background: #d8eafe;
+    color: #155c9d;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+}
+
+#man-hinh-4 .pca-header h2 {
+    margin: 14px 0 10px;
+
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.3;
+
+    color: #153b60;
+}
+
+#man-hinh-4 .pca-header p {
+    margin: 0;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    color: #536779;
+}
+
+/* 3. BO CUC HAI COT */
+
+#man-hinh-4 .pca-layout {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+    align-items: start;
+
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+/* 4. CARD */
+
+#man-hinh-4 .pca-card {
+    min-width: 0;
+    width: 100%;
+
+    padding: 26px;
+
+    border-radius: 16px;
+    border: 1px solid #dce6ee;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 5px 22px rgba(21, 57, 87, 0.05);
+}
+
+#man-hinh-4 .pca-card h3 {
+    margin: 0 0 16px;
+
+    font-size: 19px;
+    font-weight: 700;
+
+    color: #193c5a;
+}
+
+#man-hinh-4 .pca-card p {
+    line-height: 1.7;
+    color: #536779;
+}
+
+/* 5. THANH TRUOT PCA */
+
+#man-hinh-4 .pca-slider-group {
+    margin: 28px 0;
+}
+
+#man-hinh-4 .pca-slider-group label {
+    display: block;
+
+    margin-bottom: 18px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    color: #314b63;
+}
+
+#man-hinh-4 #pca-k-value {
+    display: inline-block;
+
+    margin-left: 6px;
+
+    font-size: 25px;
+    font-weight: 800;
+
+    color: #0b5cad;
+}
+
+#man-hinh-4 #pca-slider {
+    display: block;
+
+    width: 100%;
+    height: 8px;
+
+    margin: 12px 0;
+
+    cursor: pointer;
+    accent-color: #0b83ad;
+}
+
+/* Thumb cho Chrome, Edge */
+
+#man-hinh-4 #pca-slider::-webkit-slider-thumb {
+    cursor: grab;
+}
+
+/* Thumb cho Firefox */
+
+#man-hinh-4 #pca-slider::-moz-range-thumb {
+    cursor: grab;
+}
+
+#man-hinh-4 .pca-slider-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-top: 12px;
+
+    color: #718294;
+    font-size: 13px;
+}
+
+/* 6. CAC O THONG KE */
+
+#man-hinh-4 .pca-info {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+
+    margin: 24px 0;
+}
+
+#man-hinh-4 .pca-stat {
+    min-width: 0;
+
+    padding: 18px 12px;
+
+    border-radius: 12px;
+    border: 1px solid #dbeaf5;
+
+    background: #edf7ff;
+
+    text-align: center;
+}
+
+#man-hinh-4 .pca-stat span {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: #536779;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#man-hinh-4 .pca-stat strong {
+    display: block;
+
+    color: #0b5cad;
+
+    font-size: clamp(18px, 2vw, 25px);
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+}
+
+/* 7. THANH PHUONG SAI */
+
+#man-hinh-4 .pca-progress {
+    width: 100%;
+    height: 14px;
+
+    overflow: hidden;
+
+    border-radius: 30px;
+    background: #e5edf3;
+}
+
+#man-hinh-4 #pca-progress-bar {
+    width: 0%;
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        90deg,
+        #0b66b2,
+        #079b9d
+    );
+
+    transition: width 0.3s ease;
+}
+
+#man-hinh-4 #pca-message {
+    margin: 15px 0 0;
+
+    padding: 12px 14px;
+
+    border-radius: 9px;
+
+    background: #f1f8ff;
+    color: #31566e;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* 8. K TOI UU THEO NGUONG PHUONG SAI */
+
+#man-hinh-4 .pca-best {
+    margin: 22px 0;
+
+    padding: 28px 20px;
+
+    border-radius: 15px;
+    border: 1px solid #cfe9eb;
+
+    background: linear-gradient(
+        135deg,
+        #e9f6ff,
+        #e9faf4
+    );
+
+    text-align: center;
+}
+
+#man-hinh-4 .pca-best span {
+    display: block;
+
+    color: #526e81;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#man-hinh-4 #pca-best-k {
+    display: block;
+
+    margin: 14px 0;
+
+    color: #087c9b;
+
+    font-size: clamp(38px, 5vw, 56px);
+    font-weight: 800;
+}
+
+#man-hinh-4 #pca-best-variance {
+    margin: 0;
+
+    color: #31566e;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* 9. GHI CHU */
+
+#man-hinh-4 .ghi-chu {
+    color: #718294;
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* 10. CARD BIEU DO */
+
+#man-hinh-4 .pca-chart-card {
+    width: 100%;
+
+    margin-top: 24px;
+    padding: 28px;
+
+    border-radius: 16px;
+    border: 1px solid #dce6ee;
+
+    background: white;
+
+    box-shadow:
+        0 5px 22px rgba(21, 57, 87, 0.05);
+}
+
+#man-hinh-4 .pca-chart-card h3 {
+    margin: 0 0 12px;
+
+    color: #193c5a;
+    font-size: 20px;
+}
+
+/* 11. VUNG CHUA BIEU DO */
+
+#man-hinh-4 #pca-chart {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    margin-top: 22px;
+    padding: 16px;
+
+    overflow-x: auto;
+
+    border: 1px solid #e2eaf1;
+    border-radius: 12px;
+
+    background: #ffffff;
+}
+
+#man-hinh-4 #pca-chart svg {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    margin: 0 auto;
+}
+
+/* 12. BIEU DO SVG */
+
+#man-hinh-4 #pca-chart svg text {
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    fill: #40566b;
+}
+
+#man-hinh-4 #pca-chart svg circle {
+    transition:
+        r 0.2s ease,
+        fill 0.2s ease;
+}
+
+#man-hinh-4 #pca-chart svg circle:hover {
+    r: 6;
+    fill: #079b9d;
+}
+
+/* 13. FOCUS ACCESSIBILITY */
+
+#man-hinh-4 input:focus-visible,
+#man-hinh-4 button:focus-visible {
+    outline: 3px solid rgba(11, 131, 173, 0.35);
+    outline-offset: 3px;
+}
+
+/* 14. RESPONSIVE TABLET */
+
+@media (max-width: 1000px) {
+
+    #man-hinh-4 .pca-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #man-hinh-4 .pca-header {
+        padding: 24px;
+    }
+
+    #man-hinh-4 .pca-card,
+    #man-hinh-4 .pca-chart-card {
+        padding: 22px;
+    }
+
+}
+
+/* 15. RESPONSIVE MOBILE */
+
+@media (max-width: 600px) {
+
+    #man-hinh-4 .pca-header {
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    #man-hinh-4 .pca-header h2 {
+        font-size: 24px;
+    }
+
+    #man-hinh-4 .pca-layout {
+        gap: 16px;
+    }
+
+    #man-hinh-4 .pca-card,
+    #man-hinh-4 .pca-chart-card {
+        padding: 18px;
+        border-radius: 13px;
+    }
+
+    #man-hinh-4 .pca-info {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    #man-hinh-4 .pca-stat {
+        padding: 14px;
+    }
+
+    #man-hinh-4 .pca-stat strong {
+        font-size: 23px;
+    }
+
+    #man-hinh-4 .pca-best {
+        padding: 22px 14px;
+    }
+
+    #man-hinh-4 #pca-chart {
+        padding: 8px;
+    }
+
+}
+
+/* 16. GIAM CHUYEN DONG NEU NGUOI DUNG YEU CAU */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #man-hinh-4 #pca-progress-bar,
+    #man-hinh-4 #pca-chart svg circle {
+        transition: none;
+    }
+
+}
+/* ==========================================
+   MAN HINH 6 - HAI CAY QUYET DINH
+========================================== */
+
+/* CAU HINH CHUNG */
+
+#man-hinh-6 {
+    color: #183047;
+    min-width: 0;
+}
+
+#man-hinh-6 *,
+#man-hinh-6 *::before,
+#man-hinh-6 *::after {
+    box-sizing: border-box;
+}
+
+/* HEADER */
+
+#man-hinh-6 .tree-header {
+    padding: 26px 30px;
+    margin-bottom: 24px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #eaf5ff, #e8faf6);
+    border: 1px solid #d7e8f3;
+}
+
+#man-hinh-6 .tree-badge {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 30px;
+    background: #d8eafe;
+    color: #155c9d;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+}
+
+#man-hinh-6 .tree-header h2 {
+    margin: 12px 0;
+    color: #153b60;
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.3;
+}
+
+#man-hinh-6 .tree-header p {
+    margin: 0;
+    color: #536779;
+    line-height: 1.7;
+}
+
+/* BO CUC HAI COT */
+
+#man-hinh-6 .tree-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+    width: 100%;
+}
+
+/* CARD CHUA CAY */
+
+#man-hinh-6 .tree-card {
+    min-width: 0;
+    width: 100%;
+    padding: 22px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid #dce6ee;
+    box-shadow: 0 5px 22px rgba(21, 57, 87, 0.05);
+}
+
+#man-hinh-6 .tree-card-header {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+#man-hinh-6 .tree-card-header h3 {
+    margin: 0 0 10px;
+    color: #193c5a;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+#man-hinh-6 .tree-card-header p {
+    margin: 0;
+    color: #718294;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* VUNG HIEN THI CAY */
+
+#man-hinh-6 .tree-container {
+    width: 100%;
+    min-width: 0;
+    min-height: 400px;
+    max-height: 650px;
+
+    overflow: auto;
+
+    padding: 24px;
+
+    border-radius: 12px;
+    background: #f8fbfd;
+    border: 1px solid #e2e8f0;
+
+    scrollbar-width: thin;
+    scrollbar-color: #a6c4db #f1f5f9;
+}
+
+/* NODE WRAPPER */
+
+#man-hinh-6 .tree-node-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: max-content;
+    min-width: max-content;
+
+    margin: 0 auto;
+}
+
+/* NODE CHUNG */
+
+#man-hinh-6 .tree-node {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 120px;
+    max-width: 200px;
+    min-height: 46px;
+
+    padding: 12px 15px;
+
+    border-radius: 10px;
+
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* NODE QUYET DINH */
+
+#man-hinh-6 .tree-decision {
+    background: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #93c5fd;
+}
+
+/* NODE LA */
+
+#man-hinh-6 .tree-leaf {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+/* PHAN BIET NODE LA CO BENH */
+
+#man-hinh-6 .tree-leaf.has-disease {
+    background: #ffedd5;
+    color: #9a3412;
+    border-color: #fdba74;
+}
+
+/* HAI NHANH CUA CAY */
+
+#man-hinh-6 .tree-children {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    gap: 24px;
+    margin-top: 28px;
+
+    width: max-content;
+    min-width: 100%;
+}
+
+/* MOI NHANH */
+
+#man-hinh-6 .tree-branch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: max-content;
+    position: relative;
+}
+
+/* NHAN TRAI / PHAI */
+
+#man-hinh-6 .tree-branch-label {
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+    background: #e8eef5;
+
+    color: #475569;
+
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* DUONG NOI DON GIAN GIUA CAC TANG */
+
+#man-hinh-6 .tree-children::before {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 15px;
+    background: #94a3b8;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#man-hinh-6 .tree-node-wrapper {
+    position: relative;
+}
+
+/* HOVER */
+
+#man-hinh-6 .tree-node {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#man-hinh-6 .tree-node:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(21, 57, 87, 0.13);
+}
+
+/* PHAN NHAN XET */
+
+#man-hinh-6 .tree-note {
+    margin-top: 24px;
+    padding: 26px;
+
+    border-radius: 16px;
+
+    background: #f1f8ff;
+    border: 1px solid #d7e8f3;
+}
+
+#man-hinh-6 .tree-note h3 {
+    margin-top: 0;
+    color: #193c5a;
+    font-size: 19px;
+}
+
+#man-hinh-6 .tree-note p {
+    color: #536779;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* GHI CHU */
+
+#man-hinh-6 .ghi-chu {
+    color: #718294;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 1000px) {
+
+    #man-hinh-6 .tree-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #man-hinh-6 .tree-header {
+        padding: 24px;
+    }
+
+    #man-hinh-6 .tree-card {
+        padding: 20px;
+    }
+
+    #man-hinh-6 .tree-container {
+        max-height: 550px;
+    }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 600px) {
+
+    #man-hinh-6 .tree-header {
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    #man-hinh-6 .tree-header h2 {
+        font-size: 24px;
+    }
+
+    #man-hinh-6 .tree-layout {
+        gap: 16px;
+    }
+
+    #man-hinh-6 .tree-card {
+        padding: 14px;
+    }
+
+    #man-hinh-6 .tree-container {
+        padding: 12px;
+        min-height: 300px;
+        max-height: 450px;
+    }
+
+    #man-hinh-6 .tree-node {
+        min-width: 100px;
+        max-width: 150px;
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    #man-hinh-6 .tree-children {
+        gap: 14px;
+    }
+
+    #man-hinh-6 .tree-note {
+        padding: 18px;
+    }
+}
+
+/* GIAM CHUYEN DONG */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #man-hinh-6 .tree-node {
+        transition: none;
+    }
+}

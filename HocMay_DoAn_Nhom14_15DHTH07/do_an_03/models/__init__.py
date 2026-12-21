@@ -1,0 +1,1 @@
+# day la thu muc rong, giup python nhan dien thu muc models la thu muc chua cac file model

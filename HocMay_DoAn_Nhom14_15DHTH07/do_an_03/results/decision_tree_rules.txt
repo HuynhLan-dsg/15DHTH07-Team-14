@@ -1,0 +1,364 @@
+DANH SACH LUAT DECISION TREE
+============================================================
+
+Max Depth: 6
+So dac trung: 22
+Tong so luat: 41
+
+Luu y: Cac nguong duoc tinh tren du lieu da chuan hoa.
+Day la luat phan loai cua mo hinh, khong phai tieu chuan chan doan y khoa.
+
+LUAT 1
+  NEU thal_3.0 <= -1.1519
+  VA ca <= -0.7012
+  VA cp_4.0 <= -0.9595
+  VA age <= -1.8211
+THI: Co benh tim theo mo hinh (nhan 4)
+------------------------------------------------------------
+LUAT 2
+  NEU thal_3.0 <= -1.1519
+  VA ca <= -0.7012
+  VA cp_4.0 <= -0.9595
+  VA age > -1.8211
+  VA age <= 1.3637
+  VA thalach <= -0.3989
+THI: Co benh tim theo mo hinh (nhan 1)
+------------------------------------------------------------
+LUAT 3
+  NEU thal_3.0 <= -1.1519
+  VA ca <= -0.7012
+  VA cp_4.0 <= -0.9595
+  VA age > -1.8211
+  VA age <= 1.3637
+  VA thalach > -0.3989
+THI: Khong co benh tim theo nhan du lieu
+------------------------------------------------------------
+LUAT 4
+  NEU thal_3.0 <= -1.1519
+  VA ca <= -0.7012
+  VA cp_4.0 <= -0.9595
+  VA age > -1.8211
+  VA age > 1.3637
+THI: Co benh tim theo mo hinh (nhan 3)
+------------------------------------------------------------
+LUAT 5
+  NEU thal_3.0 <= -1.1519
+  VA ca <= -0.7012
+  VA cp_4.0 > -0.9595
+  VA chol <= 1.0698
+  VA thalach <= -1.0614
+  VA age <= 0.3753
+THI: Co benh tim theo mo hinh (nhan 3)
+------------------------------------------------------------
+LUAT 6
+  NEU thal_3.0 <= -1.1519
+  VA ca <= -0.7012
+  VA cp_4.0 > -0.9595
+  VA chol <= 1.0698
+  VA thalach <= -1.0614
+  VA age > 0.3753
+THI: Co benh tim theo mo hinh (nhan 4)
+------------------------------------------------------------
+LUAT 7
+  NEU thal_3.0 <= -1.1519
+  VA ca <= -0.7012
+  VA cp_4.0 > -0.9595
+  VA chol <= 1.0698
+  VA thalach > -1.0614
+  VA chol <= -0.5479
+THI: Khong co benh tim theo nhan du lieu
+------------------------------------------------------------
+LUAT 8
+  NEU thal_3.0 <= -1.1519
+  VA ca <= -0.7012
+  VA cp_4.0 > -0.9595
+  VA chol <= 1.0698
+  VA thalach > -1.0614
+  VA chol > -0.5479
+THI: Co benh tim theo mo hinh (nhan 1)
+------------------------------------------------------------
+LUAT 9
+  NEU thal_3.0 <= -1.1519
+  VA ca <= -0.7012
+  VA cp_4.0 > -0.9595
+  VA chol > 1.0698
+THI: Co benh tim theo mo hinh (nhan 2)
+------------------------------------------------------------
+LUAT 10
+  NEU thal_3.0 <= -1.1519
+  VA ca > -0.7012
+  VA ca <= 0.3796
+  VA trestbps <= -0.6518
+  VA thalach <= -0.3106
+  VA age <= -0.0640
+THI: Co benh tim theo mo hinh (nhan 2)
+------------------------------------------------------------
+LUAT 11
+  NEU thal_3.0 <= -1.1519
+  VA ca > -0.7012
+  VA ca <= 0.3796
+  VA trestbps <= -0.6518
+  VA thalach <= -0.3106
+  VA age > -0.0640
+THI: Co benh tim theo mo hinh (nhan 2)
+------------------------------------------------------------
+LUAT 12
+  NEU thal_3.0 <= -1.1519
+  VA ca > -0.7012
+  VA ca <= 0.3796
+  VA trestbps <= -0.6518
+  VA thalach > -0.3106
+  VA age <= 0.3753
+THI: Co benh tim theo mo hinh (nhan 4)
+------------------------------------------------------------
+LUAT 13
+  NEU thal_3.0 <= -1.1519
+  VA ca > -0.7012
+  VA ca <= 0.3796
+  VA trestbps <= -0.6518
+  VA thalach > -0.3106
+  VA age > 0.3753
+THI: Khong co benh tim theo nhan du lieu
+------------------------------------------------------------
+LUAT 14
+  NEU thal_3.0 <= -1.1519
+  VA ca > -0.7012
+  VA ca <= 0.3796
+  VA trestbps > -0.6518
+  VA age <= 0.7048
+  VA fbs <= -0.4180
+THI: Co benh tim theo mo hinh (nhan 1)
+------------------------------------------------------------
+LUAT 15
+  NEU thal_3.0 <= -1.1519
+  VA ca > -0.7012
+  VA ca <= 0.3796
+  VA trestbps > -0.6518
+  VA age <= 0.7048
+  VA fbs > -0.4180
+THI: Co benh tim theo mo hinh (nhan 2)
+------------------------------------------------------------
+LUAT 16
+  NEU thal_3.0 <= -1.1519
+  VA ca > -0.7012
+  VA ca <= 0.3796
+  VA trestbps > -0.6518
+  VA age > 0.7048
+  VA exang <= -0.6962
+THI: Co benh tim theo mo hinh (nhan 2)
+------------------------------------------------------------
+LUAT 17
+  NEU thal_3.0 <= -1.1519
+  VA ca > -0.7012
+  VA ca <= 0.3796
+  VA trestbps > -0.6518
+  VA age > 0.7048
+  VA exang > -0.6962
+THI: Khong co benh tim theo nhan du lieu
+------------------------------------------------------------
+LUAT 18
+  NEU thal_3.0 <= -1.1519
+  VA ca > -0.7012
+  VA ca > 0.3796
+  VA trestbps <= -0.6518
+  VA age <= 0.3753
+  VA age <= -0.2836
+THI: Khong co benh tim theo nhan du lieu
+------------------------------------------------------------
+LUAT 19
+  NEU thal_3.0 <= -1.1519
+  VA ca > -0.7012
+  VA ca > 0.3796
+  VA trestbps <= -0.6518
+  VA age <= 0.3753
+  VA age > -0.2836
+THI: Co benh tim theo mo hinh (nhan 4)
+------------------------------------------------------------
+LUAT 20
+  NEU thal_3.0 <= -1.1519
+  VA ca > -0.7012
+  VA ca > 0.3796
+  VA trestbps <= -0.6518
+  VA age > 0.3753
+THI: Co benh tim theo mo hinh (nhan 1)
+------------------------------------------------------------
+LUAT 21
+  NEU thal_3.0 <= -1.1519
+  VA ca > -0.7012
+  VA ca > 0.3796
+  VA trestbps > -0.6518
+  VA slope_2.0 <= -0.9129
+THI: Co benh tim theo mo hinh (nhan 3)
+------------------------------------------------------------
+LUAT 22
+  NEU thal_3.0 <= -1.1519
+  VA ca > -0.7012
+  VA ca > 0.3796
+  VA trestbps > -0.6518
+  VA slope_2.0 > -0.9129
+  VA trestbps <= 0.6864
+THI: Co benh tim theo mo hinh (nhan 2)
+------------------------------------------------------------
+LUAT 23
+  NEU thal_3.0 <= -1.1519
+  VA ca > -0.7012
+  VA ca > 0.3796
+  VA trestbps > -0.6518
+  VA slope_2.0 > -0.9129
+  VA trestbps > 0.6864
+THI: Co benh tim theo mo hinh (nhan 4)
+------------------------------------------------------------
+LUAT 24
+  NEU thal_3.0 > -1.1519
+  VA thalach <= -1.8563
+  VA age <= 1.0342
+  VA sex <= -1.4639
+THI: Co benh tim theo mo hinh (nhan 2)
+------------------------------------------------------------
+LUAT 25
+  NEU thal_3.0 > -1.1519
+  VA thalach <= -1.8563
+  VA age <= 1.0342
+  VA sex > -1.4639
+THI: Co benh tim theo mo hinh (nhan 3)
+------------------------------------------------------------
+LUAT 26
+  NEU thal_3.0 > -1.1519
+  VA thalach <= -1.8563
+  VA age > 1.0342
+THI: Co benh tim theo mo hinh (nhan 2)
+------------------------------------------------------------
+LUAT 27
+  NEU thal_3.0 > -1.1519
+  VA thalach > -1.8563
+  VA ca <= -0.7012
+  VA trestbps <= 1.3555
+  VA oldpeak <= 1.3201
+  VA chol <= 1.4006
+THI: Khong co benh tim theo nhan du lieu
+------------------------------------------------------------
+LUAT 28
+  NEU thal_3.0 > -1.1519
+  VA thalach > -1.8563
+  VA ca <= -0.7012
+  VA trestbps <= 1.3555
+  VA oldpeak <= 1.3201
+  VA chol > 1.4006
+THI: Khong co benh tim theo nhan du lieu
+------------------------------------------------------------
+LUAT 29
+  NEU thal_3.0 > -1.1519
+  VA thalach > -1.8563
+  VA ca <= -0.7012
+  VA trestbps <= 1.3555
+  VA oldpeak > 1.3201
+  VA age <= -1.0524
+THI: Khong co benh tim theo nhan du lieu
+------------------------------------------------------------
+LUAT 30
+  NEU thal_3.0 > -1.1519
+  VA thalach > -1.8563
+  VA ca <= -0.7012
+  VA trestbps <= 1.3555
+  VA oldpeak > 1.3201
+  VA age > -1.0524
+THI: Co benh tim theo mo hinh (nhan 1)
+------------------------------------------------------------
+LUAT 31
+  NEU thal_3.0 > -1.1519
+  VA thalach > -1.8563
+  VA ca <= -0.7012
+  VA trestbps > 1.3555
+  VA chol <= 1.0330
+THI: Co benh tim theo mo hinh (nhan 1)
+------------------------------------------------------------
+LUAT 32
+  NEU thal_3.0 > -1.1519
+  VA thalach > -1.8563
+  VA ca <= -0.7012
+  VA trestbps > 1.3555
+  VA chol > 1.0330
+  VA age <= 0.0458
+THI: Co benh tim theo mo hinh (nhan 2)
+------------------------------------------------------------
+LUAT 33
+  NEU thal_3.0 > -1.1519
+  VA thalach > -1.8563
+  VA ca <= -0.7012
+  VA trestbps > 1.3555
+  VA chol > 1.0330
+  VA age > 0.0458
+THI: Khong co benh tim theo nhan du lieu
+------------------------------------------------------------
+LUAT 34
+  NEU thal_3.0 > -1.1519
+  VA thalach > -1.8563
+  VA ca > -0.7012
+  VA sex <= -1.4639
+  VA thalach <= 0.7935
+  VA chol <= 1.2720
+THI: Khong co benh tim theo nhan du lieu
+------------------------------------------------------------
+LUAT 35
+  NEU thal_3.0 > -1.1519
+  VA thalach > -1.8563
+  VA ca > -0.7012
+  VA sex <= -1.4639
+  VA thalach <= 0.7935
+  VA chol > 1.2720
+THI: Khong co benh tim theo nhan du lieu
+------------------------------------------------------------
+LUAT 36
+  NEU thal_3.0 > -1.1519
+  VA thalach > -1.8563
+  VA ca > -0.7012
+  VA sex <= -1.4639
+  VA thalach > 0.7935
+  VA age <= 0.9244
+THI: Co benh tim theo mo hinh (nhan 1)
+------------------------------------------------------------
+LUAT 37
+  NEU thal_3.0 > -1.1519
+  VA thalach > -1.8563
+  VA ca > -0.7012
+  VA sex <= -1.4639
+  VA thalach > 0.7935
+  VA age > 0.9244
+THI: Khong co benh tim theo nhan du lieu
+------------------------------------------------------------
+LUAT 38
+  NEU thal_3.0 > -1.1519
+  VA thalach > -1.8563
+  VA ca > -0.7012
+  VA sex > -1.4639
+  VA age <= -0.0640
+  VA trestbps <= -0.7633
+THI: Co benh tim theo mo hinh (nhan 1)
+------------------------------------------------------------
+LUAT 39
+  NEU thal_3.0 > -1.1519
+  VA thalach > -1.8563
+  VA ca > -0.7012
+  VA sex > -1.4639
+  VA age <= -0.0640
+  VA trestbps > -0.7633
+THI: Khong co benh tim theo nhan du lieu
+------------------------------------------------------------
+LUAT 40
+  NEU thal_3.0 > -1.1519
+  VA thalach > -1.8563
+  VA ca > -0.7012
+  VA sex > -1.4639
+  VA age > -0.0640
+  VA age <= 0.4851
+THI: Co benh tim theo mo hinh (nhan 1)
+------------------------------------------------------------
+LUAT 41
+  NEU thal_3.0 > -1.1519
+  VA thalach > -1.8563
+  VA ca > -0.7012
+  VA sex > -1.4639
+  VA age > -0.0640
+  VA age > 0.4851
+THI: Co benh tim theo mo hinh (nhan 2)
+------------------------------------------------------------

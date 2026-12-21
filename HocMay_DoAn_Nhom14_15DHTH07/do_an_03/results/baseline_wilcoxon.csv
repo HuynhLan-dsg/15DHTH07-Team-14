@@ -1,0 +1,7 @@
+bai_toan,do_do,mo_hinh_a,mo_hinh_b,chenh_lech_tb(a-b),p_wilcoxon
+nhi_phan,accuracy,doan_pho_bien,cay_sklearn,-0.2432,7.43311115828374e-10
+nhi_phan,accuracy,doan_pho_bien,logistic,-0.2993,7.327722577054132e-10
+nhi_phan,accuracy,cay_sklearn,logistic,-0.0561,3.583330657967409e-07
+5_muc,f1_macro,doan_pho_bien,cay_sklearn,-0.1365,1.7763568394002505e-15
+5_muc,f1_macro,doan_pho_bien,logistic,-0.1661,1.7763568394002505e-15
+5_muc,f1_macro,cay_sklearn,logistic,-0.0296,0.0032054206503495664

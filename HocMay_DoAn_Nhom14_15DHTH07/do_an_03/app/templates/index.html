@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>DA03 - Trái Tim Kể Chuyện</title>
+
+    <link rel="stylesheet" href="/statics/css/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Trái Tim Kể Chuyện</h1>
+
+    <p>
+        PCA có giúp Decision Tree phân loại bệnh tim tốt hơn không?
+    </p>
+
+    <nav id="dieu-huong" aria-label="Các màn hình">
+        <a href="#man-hinh-1">1. Tổng quan</a>
+        <a href="#man-hinh-2">2. Thử mô hình</a>
+        <a href="#man-hinh-3">3. Huấn luyện</a>
+        <a href="#man-hinh-4">4. Giảm chiều</a>
+        <a href="#man-hinh-5">5. So sánh</a>
+        <a href="#man-hinh-6">6. Hai cây</a>
+    </nav>
+</header>
+
+
+<main>
+
+    <!-- ==========================================
+         MAN HINH 1: TONG QUAN
+    ========================================== -->
+
+    <section id="man-hinh-1" class="man-hinh">
+
+        <h2>Tổng quan bài toán và dữ liệu</h2>
+
+        <div class="the">
+
+            <h3>Bài toán</h3>
+
+            <p>
+                Dự đoán nhãn bệnh tim từ 13 chỉ số khám
+                trên bộ dữ liệu
+                <strong>UCI Heart Disease (Cleveland)</strong>.
+            </p>
+
+            <p>
+                Nhãn <code>num</code> có 5 giá trị:
+                0 là không có bệnh theo dữ liệu;
+                1 đến 4 là các nhãn thuộc nhóm có bệnh,
+                không phải các giai đoạn lâm sàng.
+            </p>
+
+            <h3>Câu hỏi nghiên cứu</h3>
+
+            <p>
+                Giảm chiều bằng PCA tự viết với NumPy và SVD
+                trước khi huấn luyện Decision Tree có cải thiện
+                hiệu quả phân loại không, và đánh đổi bao nhiêu
+                khả năng giải thích?
+            </p>
+
+        </div>
+
+
+        <div class="the">
+
+            <h3>Kiểm kê dữ liệu</h3>
+
+            <div
+                id="kiem-ke"
+                class="trang-thai-vung"
+                aria-live="polite">
+            </div>
+
+        </div>
+
+
+        <div class="the">
+
+            <h3>Phân bố các mức bệnh</h3>
+
+            <div
+                id="phan-bo"
+                class="trang-thai-vung"
+                aria-live="polite">
+            </div>
+
+        </div>
+
+
+        <div class="the">
+
+            <h3>Quy trình xử lý tránh Data Leakage</h3>
+
+            <ol class="quy-trinh">
+
+                <li>
+                    Đọc dữ liệu, chuyển dấu
+                    <code>?</code> thành <code>NaN</code>.
+                </li>
+
+                <li>
+                    Tách 13 thuộc tính đầu vào
+                    và nhãn <code>num</code>.
+                </li>
+
+                <li>
+                    Chia Train/Test theo tỷ lệ 80/20,
+                    có phân tầng.
+                </li>
+
+                <li>
+                    Chỉ fit bộ điền khuyết và One-Hot Encoding
+                    trên Train; Test chỉ được transform.
+                </li>
+
+                <li>
+                    Fit StandardScaler trên Train;
+                    Test chỉ được transform.
+                </li>
+
+                <li>
+                    Nếu sử dụng PCA,
+                    chỉ fit PCA trên Train.
+                </li>
+
+                <li>
+                    Chọn siêu tham số bằng Cross Validation
+                    trên Train, sau đó đánh giá cuối cùng trên Test.
+                </li>
+
+            </ol>
+
+        </div>
+
+
+        <div class="the">
+
+            <h3>Mẫu dữ liệu thật (mỗi mức bệnh một mẫu)</h3>
+
+            <div
+                id="mau"
+                class="trang-thai-vung"
+                aria-live="polite">
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         MAN HINH 2: THU MO HINH
+    ========================================== -->
+
+    <section id="man-hinh-2" class="man-hinh">
+
+        <div class="predict-header">
+
+            <div>
+
+                <span class="predict-badge">
+                    MÔ HÌNH HỌC MÁY
+                </span>
+
+                <h2>Thử mô hình dự đoán bệnh tim</h2>
+
+                <p>
+                    Nhập thông tin theo bộ dữ liệu Cleveland
+                    để xem kết quả phân loại từ Decision Tree tự viết.
+                </p>
+
+            </div>
+
+            <div
+                class="predict-header-icon"
+                aria-hidden="true">
+                ♥
+            </div>
+
+        </div>
+
+
+        <div class="predict-layout">
+
+            <!-- COT TRAI: FORM -->
+
+            <div class="predict-main">
+
+                <form id="form-du-doan">
+
+                    <!-- NHOM 1 -->
+
+                    <div class="predict-card">
+
+                        <div class="predict-card-heading">
+
+                            <span class="step-number">01</span>
+
+                            <div>
+                                <h3>Thông tin cơ bản</h3>
+                                <p>Thông tin ban đầu của bệnh nhân</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="predict-grid">
+
+                            <div class="predict-field">
+
+                                <label for="heart-age">
+                                    Tuổi
+                                </label>
+
+                                <div class="input-wrap">
+
+                                    <input
+                                        id="heart-age"
+                                        type="number"
+                                        name="age"
+                                        value="63"
+                                        min="1"
+                                        max="120"
+                                        required
+                                    >
+
+                                    <span class="input-unit">
+                                        tuổi
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="predict-field">
+
+                                <label for="heart-sex">
+                                    Giới tính (mã dữ liệu)
+                                </label>
+
+                                <select id="heart-sex" name="sex">
+
+                                    <option value="1">
+                                        Nam (1)
+                                    </option>
+
+                                    <option value="0">
+                                        Nữ (0)
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- NHOM 2 -->
+
+                    <div class="predict-card">
+
+                        <div class="predict-card-heading">
+
+                            <span class="step-number">02</span>
+
+                            <div>
+                                <h3>Chỉ số sức khỏe</h3>
+                                <p>
+                                    Các chỉ số được sử dụng trong mô hình
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="predict-grid">
+
+                            <div class="predict-field">
+
+                                <label for="heart-trestbps">
+                                    Huyết áp khi nghỉ
+                                </label>
+
+                                <div class="input-wrap">
+
+                                    <input
+                                        id="heart-trestbps"
+                                        type="number"
+                                        name="trestbps"
+                                        value="145"
+                                        min="1"
+                                        required
+                                    >
+
+                                    <span class="input-unit">
+                                        mmHg
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="predict-field">
+
+                                <label for="heart-chol">
+                                    Cholesterol
+                                </label>
+
+                                <div class="input-wrap">
+
+                                    <input
+                                        id="heart-chol"
+                                        type="number"
+                                        name="chol"
+                                        value="233"
+                                        min="0"
+                                        required
+                                    >
+
+                                    <span class="input-unit">
+                                        mg/dL
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="predict-field">
+
+                                <label for="heart-thalach">
+                                    Nhịp tim tối đa
+                                </label>
+
+                                <div class="input-wrap">
+
+                                    <input
+                                        id="heart-thalach"
+                                        type="number"
+                                        name="thalach"
+                                        value="150"
+                                        min="1"
+                                        required
+                                    >
+
+                                    <span class="input-unit">
+                                        nhịp/phút
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="predict-field">
+
+                                <label for="heart-oldpeak">
+                                    Oldpeak
+                                </label>
+
+                                <input
+                                    id="heart-oldpeak"
+                                    type="number"
+                                    name="oldpeak"
+                                    value="2.3"
+                                    step="0.1"
+                                    min="0"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- NHOM 3 -->
+
+                    <div class="predict-card">
+
+                        <div class="predict-card-heading">
+
+                            <span class="step-number">03</span>
+
+                            <div>
+                                <h3>Thông tin kiểm tra tim mạch</h3>
+                                <p>Chọn giá trị theo mã Cleveland</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="predict-grid">
+
+                            <div class="predict-field">
+
+                                <label for="heart-cp">
+                                    Loại đau ngực
+                                </label>
+
+                                <select id="heart-cp" name="cp">
+
+                                    <option value="1">
+                                        1 - Đau thắt ngực điển hình
+                                    </option>
+
+                                    <option value="2">
+                                        2 - Đau thắt ngực không điển hình
+                                    </option>
+
+                                    <option value="3">
+                                        3 - Đau ngực không do đau thắt ngực
+                                    </option>
+
+                                    <option value="4">
+                                        4 - Không triệu chứng
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="predict-field">
+
+                                <label for="heart-fbs">
+                                    Đường huyết lúc đói &gt; 120 mg/dL
+                                </label>
+
+                                <select id="heart-fbs" name="fbs">
+
+                                    <option value="0">
+                                        Không (0)
+                                    </option>
+
+                                    <option value="1">
+                                        Có (1)
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="predict-field">
+
+                                <label for="heart-restecg">
+                                    Điện tâm đồ lúc nghỉ
+                                </label>
+
+                                <select id="heart-restecg" name="restecg">
+
+                                    <option value="0">
+                                        0 - Bình thường
+                                    </option>
+
+                                    <option value="1">
+                                        1 - Bất thường ST-T
+                                    </option>
+
+                                    <option value="2">
+                                        2 - Gợi ý phì đại thất trái
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="predict-field">
+
+                                <label for="heart-exang">
+                                    Đau thắt ngực khi gắng sức
+                                </label>
+
+                                <select id="heart-exang" name="exang">
+
+                                    <option value="0">
+                                        Không (0)
+                                    </option>
+
+                                    <option value="1">
+                                        Có (1)
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="predict-field">
+
+                                <label for="heart-slope">
+                                    Độ dốc đoạn ST
+                                </label>
+
+                                <select id="heart-slope" name="slope">
+
+                                    <option value="1">
+                                        1 - Dốc lên
+                                    </option>
+
+                                    <option value="2">
+                                        2 - Phẳng
+                                    </option>
+
+                                    <option value="3">
+                                        3 - Dốc xuống
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="predict-field">
+
+                                <label for="heart-ca">
+                                    Số mạch máu lớn (ca)
+                                </label>
+
+                                <select id="heart-ca" name="ca">
+
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="predict-field">
+
+                                <label for="heart-thal">
+                                    Thal
+                                </label>
+
+                                <select id="heart-thal" name="thal">
+
+                                    <option value="3">
+                                        3 - Bình thường
+                                    </option>
+
+                                    <option value="6">
+                                        6 - Khiếm khuyết cố định
+                                    </option>
+
+                                    <option value="7">
+                                        7 - Khiếm khuyết có hồi phục
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="predict-actions">
+
+                        <button
+                            type="submit"
+                            class="predict-submit">
+                            ♥ &nbsp; Phân tích và dự đoán
+                        </button>
+
+                        <button
+                            type="reset"
+                            class="predict-reset">
+                            Đặt lại thông tin
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- COT PHAI: KET QUA -->
+
+            <aside class="predict-sidebar">
+
+                <div class="predict-result-card">
+
+                    <div class="result-heading">
+
+                        <span
+                            class="result-icon"
+                            aria-hidden="true">
+                            ◎
+                        </span>
+
+                        <div>
+
+                            <h3>Kết quả phân loại</h3>
+
+                            <p>
+                                Decision Tree tự viết,
+                                độ sâu mặc định 6
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="ket-qua-du-doan"
+                        aria-live="polite">
+
+                        <div class="result-empty">
+
+                            <div
+                                class="result-empty-icon"
+                                aria-hidden="true">
+                                ♥
+                            </div>
+
+                            <h4>Chưa có kết quả</h4>
+
+                            <p>
+                                Nhập thông tin và nhấn
+                                “Phân tích và dự đoán”
+                                để xem kết quả.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="predict-note">
+
+                    <h4>Thông tin quan trọng</h4>
+
+                    <p>
+                        Mô hình sử dụng dữ liệu UCI Heart Disease
+                        để phân loại.
+                    </p>
+
+                    <p>
+                        Nhãn 0 biểu thị không có bệnh theo dữ liệu;
+                        nhãn 1–4 thuộc nhóm có bệnh,
+                        không tương ứng trực tiếp với giai đoạn bệnh.
+                    </p>
+
+                    <p class="predict-disclaimer">
+                        Kết quả chỉ phục vụ học tập và nghiên cứu,
+                        không thay thế đánh giá hoặc chẩn đoán y khoa.
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         MAN HINH 3: HUAN LUYEN
+    ========================================== -->
+
+    <section id="man-hinh-3" class="man-hinh">
+
+        <div class="train-header">
+
+            <div>
+
+                <span class="train-badge">
+                    MACHINE LEARNING
+                </span>
+
+                <h2>Huấn luyện Decision Tree</h2>
+
+                <p>
+                    Điều chỉnh siêu tham số và xem kết quả thử nghiệm
+                    trên bộ dữ liệu Heart Disease.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="train-layout">
+
+            <!-- COT TRAI -->
+
+            <div class="train-card">
+
+                <h3>⚙️ Cấu hình huấn luyện</h3>
+
+                <form id="form-huan-luyen">
+
+                    <div class="train-field">
+
+                        <label for="train-depth">
+                            Độ sâu tối đa của cây
+                        </label>
+
+                        <input
+                            id="train-depth"
+                            type="number"
+                            name="max_depth"
+                            min="1"
+                            max="20"
+                            value="6"
+                            required
+                        >
+
+                        <small>
+                            Độ sâu 6 được chọn bằng Cross Validation
+                            trên tập Train.
+                        </small>
+
+                    </div>
+
+
+                    <div class="train-field">
+
+                        <label for="train-min-split">
+                            Số mẫu tối thiểu để chia
+                        </label>
+
+                        <input
+                            id="train-min-split"
+                            type="number"
+                            name="min_samples_split"
+                            min="2"
+                            max="100"
+                            value="2"
+                            required
+                        >
+
+                        <small>
+                            Nút cần ít nhất số mẫu này
+                            để tiếp tục chia.
+                        </small>
+
+                    </div>
+
+
+                    <div class="train-field">
+
+                        <label for="train-pca">
+                            Sử dụng PCA
+                        </label>
+
+                        <select
+                            id="train-pca"
+                            name="use_pca">
+
+                            <option value="false">
+                                Không sử dụng PCA
+                            </option>
+
+                            <option value="true">
+                                Sử dụng PCA
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div
+                        class="train-field"
+                        id="train-k-group">
+
+                        <label for="train-k">
+                            Số thành phần PCA (k)
+                        </label>
+
+                        <input
+                            id="train-k"
+                            type="number"
+                            name="n_components"
+                            min="1"
+                            max="22"
+                            value="16"
+                            required
+                        >
+
+                        <small>
+    k = 16 được lựa chọn theo ngưỡng giữ lại
+    ít nhất 95% phương sai tích lũy của PCA.
+    Trong thí nghiệm, k = 16 giữ 96,61% phương sai.
+                        </small>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="train-submit">
+
+                        Huấn luyện mô hình
+
+                    </button>
+
+                </form>
+
+
+                <p class="ghi-chu">
+                    Màn hình này phục vụ thử nghiệm tương tác.
+                    Không dùng điểm Test để lựa chọn
+                    siêu tham số chính thức.
+                </p>
+
+            </div>
+
+
+            <!-- COT PHAI -->
+
+            <div class="train-card">
+
+                <h3>📊 Kết quả đánh giá</h3>
+
+                <div
+                    id="ket-qua-huan-luyen"
+                    aria-live="polite">
+
+                    <p class="train-empty">
+                        Chưa có kết quả huấn luyện.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         MAN HINH 4: PCA
+    ========================================== -->
+
+    <section id="man-hinh-4" class="man-hinh">
+
+        <div class="pca-header">
+
+            <span class="pca-badge">
+                PRINCIPAL COMPONENT ANALYSIS
+            </span>
+
+            <h2>Phân tích giảm chiều PCA</h2>
+
+            <p>
+                Khám phá ảnh hưởng của số thành phần chính
+                đến phương sai được giữ lại.
+            </p>
+
+        </div>
+
+
+        <div class="pca-layout">
+
+            <!-- CARD 1 -->
+
+            <div class="pca-card">
+
+                <h3>Điều chỉnh số thành phần PCA</h3>
+
+                <p>
+                    Dữ liệu sau One-Hot Encoding có
+                    <strong>22 đặc trưng</strong>.
+                </p>
+
+
+                <div class="pca-slider-group">
+
+                    <label for="pca-slider">
+                        Số thành phần chính (k):
+                        <strong id="pca-k-value">16</strong>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="pca-slider"
+                        min="2"
+                        max="22"
+                        value="16"
+                        step="1"
+                    >
+
+                    <div class="pca-slider-labels">
+
+                        <span>k = 2</span>
+
+                        <span>k = 22</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="pca-info">
+
+                    <div class="pca-stat">
+
+                        <span>Số chiều ban đầu</span>
+
+                        <strong>22</strong>
+
+                    </div>
+
+
+                    <div class="pca-stat">
+
+                        <span>Số chiều sau PCA</span>
+
+                        <strong id="pca-dimensions">
+                            16
+                        </strong>
+
+                    </div>
+
+
+                    <div class="pca-stat">
+
+                        <span>Phương sai giữ lại</span>
+
+                        <strong id="pca-variance">
+                            Đang tải...
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="pca-progress">
+
+                    <div id="pca-progress-bar"></div>
+
+                </div>
+
+
+                <p
+                    id="pca-message"
+                    aria-live="polite">
+
+                    Đang tải dữ liệu PCA...
+
+                </p>
+
+            </div>
+
+
+            <!-- CARD 2 -->
+
+            <div class="pca-card">
+
+                <h3>Lựa chọn số thành phần phù hợp</h3>
+
+                <p>
+                    PCA giảm số chiều nhưng vẫn giữ lại
+                    phần lớn phương sai của dữ liệu.
+                </p>
+
+
+                <div class="pca-best">
+
+                    <span>
+                        Best K theo ngưỡng 95% phương sai
+                    </span>
+
+                    <strong id="pca-best-k">
+                        Đang tải...
+                    </strong>
+
+                    <p id="pca-best-variance"></p>
+
+                </div>
+
+
+                <p class="ghi-chu">
+                        Nhóm sử dụng k = 16 cho mô hình PCA + Decision Tree
+                        nhằm giữ lại ít nhất 95% phương sai của dữ liệu.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- BIEU DO PCA -->
+
+        <div class="pca-card pca-chart-card">
+
+            <h3>Biểu đồ phương sai tích lũy PCA</h3>
+
+            <p class="ghi-chu">
+                Đường đỏ biểu diễn ngưỡng 95%.
+                Biểu đồ được tính từ dữ liệu Train.
+            </p>
+
+            <div
+                id="pca-chart"
+                aria-live="polite">
+
+                Đang tải biểu đồ PCA...
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         MAN HINH 5: SO SANH
+    ========================================== -->
+
+    <section id="man-hinh-5" class="man-hinh">
+
+        <h2>So sánh và kết quả</h2>
+
+        <div class="the">
+
+            <div class="dieu-khien">
+
+                <label>
+                    Bài toán:
+
+                    <select id="chon-bai">
+
+                        <option value="nhi_phan">
+                            Nhị phân (có bệnh / không bệnh)
+                        </option>
+
+                        <option value="5_muc">
+                            5 nhãn (0 đến 4)
+                        </option>
+
+                    </select>
+
+                </label>
+
+
+                <button
+                    id="tai-csv"
+                    type="button">
+
+                    Tải kết quả (CSV)
+
+                </button>
+
+            </div>
+
+
+            <p class="ghi-chu">
+                Bảng baseline đọc từ thư mục
+                <code>results/</code>,
+                đánh giá bằng kiểm định chéo
+                5 phần lặp 10 lần.
+            </p>
+
+            <p class="ghi-chu">
+                Kết quả Test của hai mô hình tự viết
+                được lưu riêng tại
+                <code>results/final_model_comparison.csv</code>.
+                Không so sánh trực tiếp kết quả Test
+                với trung bình CV baseline.
+            </p>
+
+
+            <div
+                id="so-sanh"
+                class="trang-thai-vung"
+                aria-live="polite">
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         MAN HINH 6: HAI CAY QUYET DINH
+    ========================================== -->
+
+    <section id="man-hinh-6" class="man-hinh">
+
+        <div class="tree-header">
+
+            <span class="tree-badge">
+                DECISION TREE VISUALIZATION
+            </span>
+
+            <h2>So sánh hai cây quyết định</h2>
+
+            <p>
+                Trực quan hóa cấu trúc Decision Tree
+                trước và sau khi áp dụng PCA.
+            </p>
+
+        </div>
+
+
+        <div class="tree-layout">
+
+            <!-- CAY 1 -->
+
+            <div class="tree-card">
+
+                <div class="tree-card-header">
+
+                    <h3>Decision Tree không PCA</h3>
+
+                    <p>
+                        Huấn luyện trên 22 đặc trưng
+                        sau One-Hot, độ sâu tối đa 6.
+                    </p>
+
+                </div>
+
+
+                <div
+                    id="tree-original"
+                    class="tree-container"
+                    aria-live="polite">
+
+                    Đang tải cây quyết định...
+
+                </div>
+
+            </div>
+
+
+            <!-- CAY 2 -->
+
+            <div class="tree-card">
+
+                <div class="tree-card-header">
+
+                    <h3>Decision Tree sau PCA</h3>
+
+                    <p>
+                        Huấn luyện trên 16 thành phần chính,
+                        độ sâu tối đa 6.
+                    </p>
+
+                </div>
+
+
+                <div
+                    id="tree-pca"
+                    class="tree-container"
+                    aria-live="polite">
+
+                    Đang tải cây PCA...
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="tree-note">
+
+            <h3>Nhận xét</h3>
+
+            <p>
+                Cây không PCA sử dụng các đặc trưng
+                như tuổi, cholesterol, nhịp tim
+                và các thuộc tính One-Hot.
+            </p>
+
+            <p>
+                Cây sau PCA chia theo PC1, PC2,...
+                nên khó giải thích trực tiếp
+                bằng chỉ số ban đầu.
+            </p>
+
+            <p class="ghi-chu">
+                Các ngưỡng của cây được tính trên
+                dữ liệu đã chuẩn hóa hoặc tọa độ PCA.
+                Đây là luật học máy, không phải
+                tiêu chuẩn chẩn đoán y khoa.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    Nhóm DA03 · Học máy 15DHTH07 ·
+    chạy hoàn toàn trên máy, không cần internet
+</footer>
+
+
+<script src="/statics/js/app.js?v=6"></script>
+
+</body>
+</html>
