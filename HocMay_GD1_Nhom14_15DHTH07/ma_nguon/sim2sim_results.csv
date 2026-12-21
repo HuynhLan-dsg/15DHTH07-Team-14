@@ -1,0 +1,9 @@
+Condition,Perturbation_Type,Setting,Mean_Episode_Reward,Std_Reward,Change_vs_Baseline_Pct
+Baseline (MuJoCo C),None,Default MJX policy on MuJoCo C,-1.631,0.251,0.0
+Mass +20%,Mass,+20% link mass,-1.676,0.283,-2.72
+Mass -20%,Mass,-20% link mass,-1.606,0.232,1.53
+Friction +20%,Friction,+20% ground friction,-1.631,0.251,0.0
+Friction -20%,Friction,-20% ground friction,-1.631,0.251,0.0
+Delay 1-step,Control Delay,1 step control delay,-1.707,0.257,-4.64
+Delay 2-step,Control Delay,2 steps control delay,-1.743,0.253,-6.87
+Delay 3-step,Control Delay,3 steps control delay,-1.825,0.316,-11.87
