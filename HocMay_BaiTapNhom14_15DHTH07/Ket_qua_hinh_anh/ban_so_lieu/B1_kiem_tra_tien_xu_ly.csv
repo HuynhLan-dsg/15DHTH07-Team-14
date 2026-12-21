@@ -1,0 +1,6 @@
+﻿Hạng mục kiểm tra,Kết quả
+Tổng số ô khuyết (Missing values),0
+Số nhãn khuyết,0
+"Số giá trị ngoài miền hợp lệ [0, 16]",0
+Số cột hằng số (phương sai = 0),"2 (Attribute1, Attribute40)"
+Số bản ghi bị loại bỏ / sửa đổi,0 bản ghi (giữ nguyên 5.620 mẫu; chuẩn hoá StandardScaler bên trong Pipeline CV)
